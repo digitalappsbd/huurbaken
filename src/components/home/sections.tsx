@@ -104,7 +104,7 @@ export async function TrustBar() {
             </div>
           ))}
         </dl>
-        <p className="mt-5 text-center text-[0.7rem] uppercase tracking-widest text-slate/70">{c("testData")}</p>
+        <p className="mt-5 text-center text-[0.7rem] uppercase tracking-widest text-slate">{c("testData")}</p>
       </div>
     </section>
   );
@@ -285,7 +285,7 @@ export async function Testimonials() {
           </Reveal>
         ))}
       </ul>
-      <p className="mt-6 text-sm text-slate/80">{t("disclaimer")}</p>
+      <p className="mt-6 text-sm text-slate">{t("disclaimer")}</p>
     </section>
   );
 }

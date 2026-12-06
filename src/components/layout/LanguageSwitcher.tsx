@@ -46,7 +46,6 @@ export function LanguageSwitcher({ className, tone = "light" }: { className?: st
             lang={l}
             onClick={() => switchTo(l)}
             aria-pressed={active}
-            aria-label={LABELS[l].long}
             className={clsx(
               "min-w-10 rounded-full px-3 py-1.5 transition-colors",
               active
@@ -59,6 +58,7 @@ export function LanguageSwitcher({ className, tone = "light" }: { className?: st
             )}
           >
             {LABELS[l].short}
+            <span className="sr-only"> {LABELS[l].long}</span>
           </button>
         );
       })}

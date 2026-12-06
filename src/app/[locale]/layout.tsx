@@ -14,7 +14,6 @@ import { JsonLd } from "@/components/ui/JsonLd";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
-  axes: ["opsz"],
   variable: "--font-fraunces",
   display: "swap",
 });

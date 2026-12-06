@@ -153,7 +153,7 @@ export function LeadForm() {
               <span
                 className={clsx(
                   "mt-2 hidden items-center gap-1 truncate text-xs font-semibold sm:flex",
-                  i <= step ? "text-ink" : "text-slate/70",
+                  i <= step ? "text-ink" : "text-slate",
                 )}
                 aria-current={i === step ? "step" : undefined}
               >

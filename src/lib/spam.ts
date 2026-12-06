@@ -1,6 +1,6 @@
 /** Lightweight, dependency-free spam protection for the public forms. */
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
+const MAX_PER_WINDOW = Number(process.env.FORM_RATE_LIMIT ?? 5);
 const hits = new Map<string, number[]>();
 
 export function clientIp(req: Request) {

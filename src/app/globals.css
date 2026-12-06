@@ -1,26 +1,266 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────── Huurbaken design tokens ───────── */
+@theme {
+  --color-ink: #0e2a3b;
+  --color-ink-soft: #1b3d52;
+  --color-amber: #f2a23a;
+  --color-amber-soft: #fbe3bf;
+  --color-amber-deep: #b86d0e;
+  --color-canal: #3f6f64;
+  --color-canal-soft: #dde8e3;
+  --color-linen: #f6f2ea;
+  --color-sand: #ece4d6;
+  --color-slate: #5a6672;
+  --color-line: #ddd5c6;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(14 42 59 / 0.04), 0 8px 24px -12px rgb(14 42 59 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(14 42 59 / 0.05), 0 24px 48px -20px rgb(14 42 59 / 0.35);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-linen);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-amber-soft);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-x {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 76rem;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-canal);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-amber);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.975rem;
+    line-height: 1.2;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      transform 0.2s,
+      box-shadow 0.2s;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-amber);
+    color: var(--color-ink);
+    box-shadow: 0 6px 18px -8px rgb(242 162 58 / 0.9);
+  }
+  .btn-primary:hover {
+    background: #f5b257;
+    box-shadow: 0 10px 24px -10px rgb(242 162 58 / 1);
+  }
+  .btn-dark {
+    background: var(--color-ink);
+    color: var(--color-linen);
+  }
+  .btn-dark:hover {
+    background: var(--color-ink-soft);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-line);
+  }
+  .btn-ghost:hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  }
+  .btn[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Form controls */
+  .field-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 0.375rem;
+    color: var(--color-ink);
+  }
+  .field-hint {
+    font-size: 0.8125rem;
+    color: var(--color-slate);
+    margin-top: 0.375rem;
+  }
+  .field-error {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #b42318;
+    margin-top: 0.375rem;
+  }
+  .input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: 0.75rem;
+    border: 1.5px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 1rem;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .input::placeholder {
+    color: #98a2ab;
+  }
+  .input:hover {
+    border-color: #c4baa8;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 4px rgb(242 162 58 / 0.28);
+  }
+  .input[aria-invalid="true"] {
+    border-color: #d92d20;
+  }
+  select.input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%230E2A3B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    padding-right: 2.5rem;
+  }
+
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 3rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: 0.75rem;
+    border: 1.5px solid var(--color-line);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
+  }
+  .choice:hover {
+    border-color: #c4baa8;
+  }
+  .choice:has(input:checked) {
+    border-color: var(--color-ink);
+    background: #fffaf1;
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+  .choice:has(input:focus-visible) {
+    box-shadow: 0 0 0 4px rgb(242 162 58 / 0.35);
+  }
+  .choice input {
+    accent-color: var(--color-ink);
+    width: 1.05rem;
+    height: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  .prose-legal h2 {
+    font-size: 1.35rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose-legal p {
+    color: var(--color-slate);
+    line-height: 1.75;
+  }
+}
+
+/* Decorative beacon glow used behind hero/CTA */
+.beacon-glow {
+  background: radial-gradient(closest-side, rgb(242 162 58 / 0.35), transparent);
 }

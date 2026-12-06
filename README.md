@@ -6,7 +6,7 @@
 Bilingual (NL/EN) lead-generation website for Huurbaken, a fictional company that buys rented homes and buildings directly from their owners.</p>
 
 <p align="center">
-  <b>Live:</b> <a href="https://huurbaken.vercel.app">huurbaken.vercel.app</a>
+  <b>Live:</b> <a href="https://huurbaken-nl.vercel.app">huurbaken-nl.vercel.app</a>
 </p>
 
 ![Huurbaken social preview](public/og.jpg)

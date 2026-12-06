@@ -4,7 +4,7 @@ import { getPathname } from "@/i18n/navigation";
 import { routing, type AppPathname, type Locale } from "@/i18n/routing";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://huurbaken.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://huurbaken-nl.vercel.app"
 ).replace(/\/$/, "");
 
 export function absoluteUrl(locale: Locale, href: AppPathname) {

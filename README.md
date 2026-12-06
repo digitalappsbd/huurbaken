@@ -118,6 +118,7 @@ Without environment variables, form submissions are validated and logged on the 
 
 ```bash
 npm run test:e2e   # builds, starts the production server and runs Playwright with local Chrome
+E2E_BASE_URL=https://huurbaken-nl.vercel.app npm run test:e2e   # same suite against the live site
 ```
 
 The tests cover: default and detected locale redirects, the language switch keeping the same page (localized slugs), the full lead flow (hero form → 4 steps → validation → consent → thank-you page with a reference number), the branded 404, and no horizontal overflow on mobile.

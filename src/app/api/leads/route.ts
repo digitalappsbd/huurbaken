@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { leadSchema } from "@/lib/lead-schema";
+import { issuesToFields, leadSchema } from "@/lib/lead-schema";
 import { makeReference, notifyLead, storeLead } from "@/lib/leads";
 import { clientIp, isRateLimited, looksLikeBot } from "@/lib/spam";
 
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
 
   const parsed = leadSchema.safeParse(body);
   if (!parsed.success) {
-    const fields = Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message]));
+    const fields = issuesToFields(parsed.error.issues);
     return NextResponse.json({ ok: false, error: "validation", fields }, { status: 422 });
   }
 

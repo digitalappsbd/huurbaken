@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { contactSchema } from "@/lib/lead-schema";
+import { contactSchema, issuesToFields } from "@/lib/lead-schema";
 import { clientIp, isRateLimited, looksLikeBot } from "@/lib/spam";
 
 export async function POST(req: Request) {
@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   }
   const parsed = contactSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
-    const fields = Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message]));
+    const fields = issuesToFields(parsed.error.issues);
     return NextResponse.json({ ok: false, error: "validation", fields }, { status: 422 });
   }
   const msg = parsed.data;

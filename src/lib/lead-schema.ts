@@ -125,3 +125,14 @@ export const contactSchema = z.object({
 
 export const DRAFT_KEY = "hb-lead-draft";
 export const THANKS_KEY = "hb-lead-thanks";
+
+const ERROR_CODES = new Set(["required", "postcode", "houseNumber", "email", "phone", "number", "units", "consent", "tooLong"]);
+/** Collapse zod issues into { field: i18nErrorCode } so the client can always translate them. */
+export function issuesToFields(issues: { path: PropertyKey[]; message: string }[]) {
+  const fields: Record<string, string> = {};
+  for (const i of issues) {
+    const key = String(i.path[0]);
+    fields[key] ??= ERROR_CODES.has(i.message) ? i.message : "required";
+  }
+  return fields;
+}

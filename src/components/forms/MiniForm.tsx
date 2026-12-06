@@ -34,7 +34,7 @@ export function MiniForm() {
 
   const set = (k: keyof typeof values) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
-    if (errors[k]) setErrors(({ [k]: _, ...rest }) => rest);
+    if (errors[k]) setErrors((e) => { const next = { ...e }; delete next[k]; return next; });
   };
 
   return (

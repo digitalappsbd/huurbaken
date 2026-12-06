@@ -70,7 +70,7 @@ export function LeadForm() {
       writeDraft(next);
       return next;
     });
-    if (errors[key]) setErrors(({ [key]: _omit, ...rest }) => rest);
+    if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
   }
 
   function validate(index: number) {

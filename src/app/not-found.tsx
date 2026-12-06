@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 // Fallback for requests that never reach a locale (middleware normally redirects).
 export default function GlobalNotFound() {
   return (
@@ -5,7 +7,7 @@ export default function GlobalNotFound() {
       <body style={{ fontFamily: "system-ui", padding: "4rem 1rem", textAlign: "center" }}>
         <h1>404</h1>
         <p>
-          <a href="/nl">Huurbaken (NL)</a> · <a href="/en">Huurbaken (EN)</a>
+          <Link href="/nl">Huurbaken (NL)</Link> · <Link href="/en">Huurbaken (EN)</Link>
         </p>
       </body>
     </html>
